@@ -1,0 +1,825 @@
+/* General styles */
+/* @import url('https://fonts.googleapis.com/css2?family=Nerko+One&display=swap'); */
+
+/* @font-face {
+    font-family: "Montserrat";
+    src: url("./Montserrat/MontserratAlternates-Medium.ttf");
+} */
+
+
+
+@font-face {
+    font-family: "Montserrat";
+    src: url("./Montserrat/MontserratAlternates-Medium.ttf");
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: "Montserrat";
+    src: url("./Montserrat/MontserratAlternates-Bold.ttf");
+    font-weight: bold;
+}
+
+
+/* * CSS VARIABLES */
+/* Stores reusable colors in one place so you can update the whole theme by changing a single hex value. */
+:root {
+    --primary: #cd4631;
+    --davys-greys: #4d4d4d;
+    --bg-cream: #F7ede8;
+    --accent-blue: #81adc8;
+}
+
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Montserrat";
+    color: #000;
+    background-color: #fff;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.header {
+    background-color: var(--bg-cream);
+    padding: 1.5rem 8rem 3rem 8rem;
+}
+
+/* Nav menu styles */
+
+.header nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.5rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    min-height: 4rem;
+
+}
+
+.nav-left {
+    display: flex;
+    /* justify-content: space-between; */
+    align-items: center;
+    flex-wrap: wrap;
+    /* width: 45%; */
+    gap: 2.5rem;
+}
+
+.nav-left .logo {
+    margin-right: 1.5rem;
+    display: flex;
+    align-items: center;
+    transition: transform 0.25s ease;
+}
+
+.nav-left .logo:hover {
+    transform: rotate(-4deg) scale(1.05);
+}
+
+
+
+.nav-left a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    transition: color 0.2s ease, transform 0.2s ease;
+
+}
+
+
+.nav-left a:hover,
+.nav-left a:focus-visible {
+    color: var(--primary);
+    transform: translateY(-2px);
+    text-decoration: underline;
+    outline: none;
+}
+
+.nav-right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.btn {
+    min-height: 2.5rem;
+    border: 2px solid black;
+    font-family: "Montserrat";
+    font-size: 0.85rem;
+    border-radius: 8px;
+    font-weight: bold;
+    padding: 0.55rem 1.2rem;
+    cursor: pointer;
+}
+
+.btn.secondary {
+    background-color: var(--bg-cream);
+    color: black;
+}
+
+.btn.primary {
+    background-color: black;
+    color: white;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+button.btn:hover,
+button.btn:focus-visible {
+    border-radius: var(--primary);
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+    outline: none;
+}
+
+
+
+
+/* Hero container styles */
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 4rem;
+    padding-top: 3.5rem;
+}
+
+
+.hero-img {
+    width: 44%;
+    max-width: 470px;
+    border-radius: 8px;
+    /* Keeps the image from shrinking narrower than intended */
+    flex-shrink: 0;
+}
+
+.hero-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.episode-title {
+    width: 100%;
+    border-bottom: 1px solid black;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.episode-title h1 {
+    font-size: 2.25rem;
+    line-height: 1.15;
+    margin: 0.75rem 0 0 0;
+}
+
+.number-container {
+    display: flex;
+    justify-content: space-between;
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 0.9rem;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.break-line {
+    display: block;
+}
+
+.number-container .featured {
+    border: 1px solid var(--primary);
+    border-radius: 4px;
+    font-size: 0.8rem;
+    padding: 4px 8px;
+}
+
+.episode-description {
+    line-height: 1.65;
+    color: var(--davys-greys);
+}
+
+.episode-description p {
+    margin: 0;
+}
+
+.metadata {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+
+.metadata .author {
+    display: flex;
+    align-items: center;
+}
+
+
+.metadata .author .avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.metadata .author .host-label {
+    margin-left: 1rem;
+}
+
+.metadata .author .host-name {
+    margin-left: 0.5rem;
+    color: var(--primary);
+    font-weight: bolder;
+}
+
+/* Episode actions */
+.episode-actions {
+    margin-top: 4rem;
+    display: flex;
+}
+
+.episode-actions button {
+    margin-right: 1.5rem;
+}
+
+.episode-actions button.secondary {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.episode-actions button.secondary img{
+    transition: transform 0.2s ease;
+}
+.episode-actions button.secondary:hover img{
+    transform: translateX(2px) scale(1.1);
+}
+
+.btn.lg{
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.episode-actions button.secondary .minutes{
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* Hero tags row that is below cover + info */
+.tags{
+    margin-top: 4rem;
+    margin-bottom: 14rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.tags .label{
+    margin-left: 2.5rem;
+    font-size: 0.9rem;
+    color: var(--davys-greys);
+}
+
+
+.tags .tag-name{
+    border: 1px solid var(--davys-greys);
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    color: var(--davys-greys);
+}
+
+/* * Latest Episodes Section and Genre filter bar. */
+
+
+.episodes{
+    padding: 5rem 8rem 5rem 8rem;
+}
+
+
+.section-title{
+    font-size: 3.5rem;
+    text-align: center;
+    margin: 0;
+}
+
+.genre-filter{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin-top: 4.5rem;
+    padding: 0 1rem 1.25rem 1rem;
+
+    border-bottom: 1px solid var(--davys-greys);
+}
+
+.genre-filter span{
+    font-size: 1.15rem;
+    cursor: pointer;
+    color: var(--davys-greys);
+}
+
+.genre-filter span:hover{
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+.genre-filter .active{
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.episode-list{
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    margin-top: 4.5rem;
+}
+
+
+
+/* Each column shares 50% width via flex:1 and stacks its cards vertically */
+.episode-list .left-col,
+.episode-list .right-col{
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.ep-container{
+    border: 2px solid black;
+    border-radius: 12px;
+    padding: 1.25rem;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.ep-info{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.25rem;
+}
+
+.ep-info img{
+    width: 32%;
+    max-width: 166px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.ep-description{
+    flex: 1;
+    padding-top: 0.25rem;
+}
+
+
+.ep-description .ep-number{
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: block;
+}
+
+.ep-description .ep-title{
+    border-bottom: 1px solid var(--davys-greys);
+    padding-bottom: 0.75rem;
+    margin: 0.35rem 0 0.75rem 0;
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
+.ep-description .ep-blurb{
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--davys-greys);
+    margin: 0;
+}
+
+
+.ep-tags{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.ep-tags .tag-names{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.ep-tags .tag-names span{
+    border: 1px solid var(--davys-greys);
+    padding: 0.35rem 0.65rem;
+    border-radius: 4px;
+    color: var(--davys-greys);
+    font-size: 0.8rem;
+}
+
+.ep-tags .hosts{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+
+
+.ep-tags .hosts .label{
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--davys-greys);
+}
+
+
+.ep-tags .hosts img{
+    height: 1.85rem;
+    width: auto;
+}
+
+.right-col .ep-container:nth-child(2n){
+    box-shadow: 10px 10px 0px var(--accent-blue);
+}
+
+.left-col .ep-container:nth-child(odd){
+    box-shadow: 10px 10px 0px var(--accent-blue);
+}
+
+
+
+.right-col .ep-container:nth-child(2n):hover,
+.left-col  .ep-container:nth-child(odd):hover{
+    box-shadow: 13px 13px 0px var(--accent-blue);
+}
+
+.right-col .ep-container:nth-child(even) .ep-title,
+.left-col  .ep-container:nth-child(odd) .ep-title{
+    color: var(--primary);
+}
+
+/* * Footer / Bottom  */
+/* Footer main hold the 3 upper columns horizontally
+ -  while the footer bottom holds the divider line, copyright, and Terms/Privacy links
+*/
+footer {
+    padding: 5rem 8rem 2.5rem 8rem;
+    border-top: 1px solid rgba(77, 77, 77, 0.25);
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column; /* Stacks .footer-main above .footer-bottom */
+    gap: 4rem;
+}
+
+/* Upper row: Flexbox row distributing brand info, nav links, and platforms */
+.footer-main {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 3rem;
+}
+
+.copyright {
+    flex: 1 1 220px; /* Flexible width that wraps cleanly below 220px */
+    max-width: 280px;
+    line-height: 1.6;
+    font-size: 0.85rem;
+    color: var(--davys-greys);
+}
+
+/* Aligns the Pod of Cast logo and ©2021. side-by-side along the bottom edge */
+.footer-brand {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-tagline {
+    margin: 0 0 1.5rem 0;
+}
+
+/* Places social icons in a row with clean gaps */
+.social-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.social-links .social {
+    display: block;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Lifts and enlarges social icons slightly on hover */
+.social-links a:hover .social {
+    transform: translateY(-3px) scale(1.1);
+}
+
+/* Middle footer navigation with two balanced columns */
+.bottom-nav {
+    flex: 1 1 240px;
+    max-width: 320px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.bottom-nav .left-col,
+.bottom-nav .right-col {
+    flex: 1;
+}
+
+.bottom-nav .active {
+    color: var(--primary);
+}
+
+.bottom-nav p {
+    cursor: pointer;
+    margin: 0 0 1.25rem 0;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.bottom-nav p:hover {
+    color: var(--primary);
+    transform: translateX(3px);
+}
+
+/* Right footer column: listening platforms + mobile app stores */
+.platforms {
+    flex: 1 1 280px;
+    max-width: 380px;
+    line-height: 1.6;
+    color: var(--davys-greys);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.platform-group p {
+    margin: 0 0 0.85rem 0;
+}
+
+.platform-icons,
+.store-icons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.platform-icons img,
+.store-icons img {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.platform-icons img:hover,
+.store-icons img:hover {
+    transform: translateY(-2px) scale(1.05);
+}
+
+/* Bottom legal bar matching the design:
+   Horizontal divider line on top, copyright text on left, Terms • Privacy on right */
+.footer-bottom {
+    border-top: 1px solid rgba(77, 77, 77, 0.35);
+    padding-top: 1.5rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.78rem;
+    color: var(--davys-greys);
+}
+
+.legal-copy {
+    margin: 0;
+}
+
+/* Colors "Pod of Cast" in brand terracotta red */
+.brand-accent {
+    color: var(--primary);
+}
+
+.legal-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.legal-links a {
+    color: var(--davys-greys);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.legal-links a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+
+/* ==========================================================================
+   12. RESPONSIVE BREAKPOINTS (FLEXBOX MEDIA QUERIES)
+   Adjusts paddings, font sizes, and flex directions at smaller screen widths.
+   ========================================================================== */
+
+/* --- Tablet Landscape / Small Laptop (1100px and below) --- */
+@media (max-width: 1100px) {
+    .header {
+        padding: 1.5rem 3rem 2.5rem 3rem; /* Tighter side padding on medium screens */
+    }
+
+    .episodes {
+        padding: 4rem 3rem;
+    }
+
+    footer {
+        padding: 4rem 3rem 2rem 3rem;
+    }
+
+    .hero {
+        gap: 2.5rem;
+        padding-top: 2.5rem;
+    }
+
+    .episode-title h1 {
+        font-size: 1.9rem;
+    }
+}
+
+/* --- Tablet Portrait (900px and below) --- */
+@media (max-width: 900px) {
+    .header nav {
+        flex-direction: column; /* Stacks logo/links above buttons */
+        align-items: flex-start;
+    }
+
+    .hero {
+        flex-direction: column; /* Stacks cover image above episode info */
+        align-items: center;
+        gap: 2.5rem;
+    }
+
+    .hero-img {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .hero-info {
+        width: 100%;
+    }
+
+    /* Collapses the 2-column episode list into a single vertical column */
+    .episode-list {
+        flex-direction: column;
+    }
+
+    .section-title {
+        font-size: 2.75rem;
+    }
+
+    .footer-main {
+        flex-direction: column; /* Stacks the 3 footer sections vertically */
+        gap: 2.5rem;
+    }
+
+    .copyright,
+    .bottom-nav,
+    .platforms {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+/* --- Mobile Phones (600px and below) --- */
+@media (max-width: 600px) {
+    .header {
+        padding: 1.25rem 1.25rem 2rem 1.25rem;
+    }
+
+    .episodes {
+        padding: 3rem 1.25rem;
+    }
+
+    footer {
+        padding: 3rem 1.25rem 1.5rem 1.25rem;
+        gap: 2.5rem;
+    }
+
+    .nav-left {
+        width: 100%;
+        gap: 1.25rem;
+    }
+
+    .nav-left .logo {
+        margin-right: auto; /* Pushes nav links neatly to the right of the logo */
+    }
+
+    .nav-right {
+        width: 100%;
+    }
+
+    .nav-right .btn {
+        flex: 1; /* Makes both header buttons equal width on mobile */
+    }
+
+    .episode-title h1 {
+        font-size: 1.65rem;
+    }
+
+    .episode-actions .btn.lg {
+        width: 100%; /* Full-width tap-friendly CTA buttons on small screens */
+        justify-content: center;
+    }
+
+    .tags {
+        margin-top: 2.5rem;
+    }
+
+    .tags .label {
+        margin-right: 0.5rem;
+    }
+
+    .section-title {
+        font-size: 2.15rem;
+    }
+
+    .genre-filter {
+        margin-top: 2.5rem;
+        padding-left: 0;
+        padding-right: 0;
+        gap: 0.75rem 1.25rem;
+    }
+
+    .genre-filter span {
+        font-size: 1rem;
+    }
+
+    .episode-list {
+        margin-top: 2.5rem;
+    }
+
+    /* Stacks the square episode cover above the text inside each card on mobile */
+    .ep-info {
+        flex-direction: column;
+    }
+
+    .ep-info img {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
